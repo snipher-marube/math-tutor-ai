@@ -131,7 +131,9 @@ export const api = {
   createLearner: (nickname, avatar, classId = null) =>
     request('POST', '/learners', { nickname, avatar, class_id: classId }),
   classes: () => request('GET', '/classes'),
+  createClass: (schoolClass) => request('POST', '/classes', schoolClass),
   updateClass: (classId, schoolClass) => request('PUT', `/classes/${classId}`, schoolClass),
+  deleteClass: (classId) => request('DELETE', `/classes/${classId}`),
   plan: (classId) => request('GET', `/classes/${classId}/plan`),
   termReport: (classId, term) =>
     request('GET', `/classes/${classId}/report?term=${encodeURIComponent(term)}`),

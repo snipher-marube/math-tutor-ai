@@ -49,7 +49,7 @@ describe('GrownUpsHome', () => {
     const headings = (w) => w.findAll('h2').map((h) => h.text())
     const teacher = await home({ roles: ['teacher'] })
     expect(teacher.find('h1').text()).toBe('Teacher home')
-    expect(headings(teacher)).toEqual(['Teaching', 'Learners and their pictures', 'Make a learner card'])
+    expect(headings(teacher)).toEqual(['Teaching', 'Learners and their pictures', 'Make a learner card', 'Classes'])
     expect(teacher.text()).not.toContain('Content packs')
     expect(api.aiStatus).not.toHaveBeenCalled()
 

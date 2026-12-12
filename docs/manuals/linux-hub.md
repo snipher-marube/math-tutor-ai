@@ -81,9 +81,10 @@ If it sleeps or ARC<sub>x</sub> closes, nothing is lost: answers already given a
 
 ## 7. Get the class ready
 
-1. **Make a card for each child** under **Learners and their pictures**: a **nickname** (never a real name; letters only) and an animal, then **Make the card**. ARC<sub>x</sub> shows the child's **3 secret pictures**.
-2. **Print the cards** to give each child theirs, or show them on screen.
-3. **Try it on one tablet:** open the address, tap a card, tap its 3 pictures in order. The first time, the child does a short placement check ("Let's see what you already know"), then lessons start.
+1. **Classes:** under **Classes**, rename "My class" (for example to *Grade 2 East*) and set its grade. If more than one class uses this computer, press **Make the class** for each; then each tablet chooses its class under **Cards this device shows**.
+2. **Make a card for each child** under **Learners and their pictures**: a **nickname** (never a real name; letters only) and an animal, then **Make the card**. ARC<sub>x</sub> shows the child's **3 secret pictures**.
+3. **Print the cards** to give each child theirs, or show them on screen.
+4. **Try it on one tablet:** open the address, tap a card, tap its 3 pictures in order. The first time, the child does a short placement check ("Let's see what you already know"), then lessons start.
 
 Then hand over to the teachers: give them the **teachers' PIN** and the address, and point them to the [teachers' manual](teachers.md). For the children: the [learners' manual](learners.md).
 
