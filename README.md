@@ -2,9 +2,9 @@
 
 # ARC<sub>x</sub> 🇰🇪
 
-*ARC<sub>x</sub> (Assisted Reading & Counting), formerly Tally AI and Math Tutor, is maths for Kenyan Lower Primary, Grades 1–3, that works offline.* [Learn more about the initiative](https://blwi.org/en/arcx/).
+*ARC<sub>x</sub> (Assisted Reading & Counting) is maths for Kenyan Lower Primary, Grades 1–3, that works offline.* [Learn more about the initiative](https://blwi.org/en/arcx/).
 
-**An open-source, offline math tutor that helps Kenyan children in Lower Primary (Grades 1–3) *understand* maths, aligned to the Competency Based Education (CBE) curriculum.**
+**An open-source, offline maths tutor that helps Kenyan children in Lower Primary (Grades 1–3) *understand* maths, aligned to the Competency Based Education (CBE) curriculum.**
 
 [![CI](https://github.com/snipher-marube/arcx/actions/workflows/ci.yml/badge.svg)](https://github.com/snipher-marube/arcx/actions/workflows/ci.yml)
 [![Docs](https://readthedocs.org/projects/arcx/badge/?version=stable)](https://arcx.readthedocs.io/en/stable/)
@@ -169,6 +169,8 @@ The guides in `docs/` are also published as a website: **https://arcx.readthedoc
 
 | Doc | For |
 | --- | --- |
+| [docs/PRIVACY.md](docs/PRIVACY.md) | What is stored and where, and how it follows Kenya's Data Protection Act |
+| [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) | Every dependency and the AI model, with their licences |
 | [docs/WHO_USES_WHAT.md](docs/WHO_USES_WHAT.md) | **Which part is yours:** learners, teachers, parents, whoever runs the hub, county staff and developers, each with a step-by-step manual |
 | [docs/manuals/linux-hub.md](docs/manuals/linux-hub.md) | Setting up a Linux computer as a school's hub, from the `.deb`, and running it day to day |
 | [docs/PEDAGOGY.md](docs/PEDAGOGY.md) | **Start here.** How the tutor teaches, and why, plus an FAQ |
@@ -190,6 +192,15 @@ The guides in `docs/` are also published as a website: **https://arcx.readthedoc
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards |
 | [SECURITY.md](SECURITY.md) | Reporting vulnerabilities |
 
+## SDG 4: Quality Education
+
+ARC<sub>x</sub> works towards the UN's [Sustainable Development Goal 4](https://sdgs.un.org/goals/goal4), *quality education for all*:
+
+- **Target 4.1** (every child completes quality primary education with effective learning outcomes): it builds the early numeracy that later learning depends on, one skill at a time until mastered, and measures progress with term assessments.
+- **Target 4.5** (equal access for the vulnerable): it runs offline on one modest laptop or a Raspberry Pi, with no data bundle or cloud account, so schools without internet or money for devices can use it. Read-aloud and picture-based sign-in work for children who can't read yet.
+- **Target 4.a** (safe, inclusive learning environments): it keeps children's data on the school's own device, asks for no real names, and is built to Kenya's Data Protection Act ([Privacy](docs/PRIVACY.md)).
+- **Target 4.c** (support for teachers): it gives teachers a weekly plan, a mark book, worksheets and projector lessons, so one teacher can reach every child at their own level.
+
 ## Contributing
 
 You don't have to write code to help. We need:
@@ -201,8 +212,14 @@ You don't have to write code to help. We need:
 
 Read the full docs at https://arcx.readthedocs.io/en/latest/ and [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled [`good first issue`](https://github.com/snipher-marube/arcx/labels/good%20first%20issue).
 
-## License
+## Ownership and licences
 
-[MIT](LICENSE) © ARC<sub>x</sub> contributors.
+ARC<sub>x</sub> is an open-source project owned by its contributors: everyone who has contributed code, content or documentation ([contributors](https://github.com/snipher-marube/arcx/graphs/contributors)). No company or organisation owns it, and nobody needs permission to use, change or share it within these licences:
+
+- **Code:** [MIT](LICENSE). Copyright (c) 2026 ARC<sub>x</sub> contributors.
+- **Learning content and documentation** (skills, mistakes, assessment items, prompts, the app's words, recordings, the docs and the logos): [CC BY 4.0](CONTENT_LICENSE). Credit "ARC<sub>x</sub> contributors".
+- **Dependencies and the AI model** keep their own open-source licences: [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).
+
+How children's data is handled, and Kenya's Data Protection Act: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 *This project is community-built and is not affiliated with or endorsed by the Kenya Institute of Curriculum Development (KICD) or the Ministry of Education.*
