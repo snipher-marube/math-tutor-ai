@@ -2,46 +2,9 @@
 
 A **pack** (`.arcxpack`) carries new content, audio or an app update to a hub without the internet: by USB stick or upload. Every pack is signed, and a hub only accepts packs signed with a key it trusts, so a changed or fake pack is refused.
 
-## Format (version 1)
+## Format
 
-A pack is a zip file:
-
-| Entry | What it is |
-| --- | --- |
-| `manifest.json` | What the pack is and holds (below) |
-| `manifest.sig` | Ed25519 signature of `manifest.json`'s exact bytes, base64 |
-| `payload/...` | The files, under `payload/` |
-
-`manifest.json`:
-
-```json
-{
-  "format": 1,
-  "id": "kenya-g1",
-  "kind": "content",
-  "version": "1.0.0",
-  "min_app_version": "0.19.0",
-  "languages": ["en", "sw"],
-  "files": {
-    "skills/grade1.yaml": { "sha256": "9f2c…", "size": 1834 },
-    "stories.json": { "sha256": "41ab…", "size": 920 }
-  }
-}
-```
-
-- `id`: lowercase letters, digits and `-`. The same id across versions of one pack.
-- `kind`: `content` (skills, misconceptions, stories, feedback lines), `audio` (recordings) or `app` (an app update).
-- `version`, `min_app_version`: `MAJOR.MINOR.PATCH`. A hub older than `min_app_version` won't import the pack (PR-22).
-- `languages`: the catalogues the pack has words or recordings for.
-- `files`: every payload file, with its size in bytes and SHA-256. Paths use `/`, and can't be absolute or contain `..`, `\` or `:`, so unpacking never writes outside the pack's folder. No file is over 200 MB.
-
-**Verifying** a pack (`services/pack_format.py`, `verify`) checks, in order:
-
-1. `manifest.json` and `manifest.sig` are there, and the signature is good for one of the trusted public keys.
-2. The manifest is well formed (fields above).
-3. The zip holds exactly the manifest's files under `payload/`, nothing else, each with its size and SHA-256.
-
-So changing any file, adding or removing one, or changing the manifest makes the pack fail. Re-signing needs the private key.
+The file format, the manifest and what each kind of pack may hold are in the [content pack spec](specs/content-pack/v1.md) (version 1), with a JSON Schema for `manifest.json`. In short: a zip with `manifest.json` (id, kind, versions, languages, and every file's size and SHA-256), `manifest.sig` (Ed25519 signature of the manifest) and the files under `payload/`. A changed, added or removed file, or a changed manifest, fails verification.
 
 ## On the hub
 
@@ -55,17 +18,7 @@ Grown-ups use **Content packs** in the teachers' and parents' section: it shows 
 
 One pack of each kind (`content`, `audio`, `app`) is active. Rolling back goes to the previous pack, then to the content that came with the app. A refused pack changes nothing.
 
-What a pack holds. Every part is optional, and is checked on import; a part a pack leaves out comes from the app.
-
-| Kind | Folder | Format | Used for |
-| --- | --- | --- | --- |
-| content | `skills/` | the same files as `backend/skills/` ([SKILLS.md](SKILLS.md)) | the skills |
-| content | `misconceptions/` | the same files as `backend/misconceptions/`; must cover every mistake the app recognises | what a child, and the class view, are told about a mistake |
-| content | `stories/*.json` | a list of `{"skill_id", "kind": "add" or "subtract", "operands": [a, b], "story"}`; each story passes the same checks as the AI's, and the answer is computed by the app | word problems, used like the ones the AI writes |
-| content | `knowledge/params.yaml` | `default:` and `skills: {skill id: ...}`, each `{known, learn, slip, guess, forget}` between 0 and 1 (`forget` may be 0), `slip + guess` under 1; only skills the pack's skill map has | the knowledge estimate's parameters (`services/knowledge.py`), when `ARCX_KNOWLEDGE` is on |
-| content | `feedback/lines.json` | `{"first-try" \| "after-trying" \| "not-yet": [line, ...]}`, English; each line passes the AI lines' checks | feedback after an answer |
-| audio | `<language>/manifest.json` and Opus files | like `frontend/public/audio/` (`frontend/src/lib/audio.js`) | recordings, served at `/audio/...` |
-| app | the whole pack | a built web app (`npm run build`'s `frontend/dist/`), `index.html` at the top; `version` is the app version it carries, `min_app_version` the backend it needs | the web app every device on the hub loads |
+What a pack may hold (skills, misconceptions, stories, knowledge parameters, feedback lines, recordings or a built web app) is in the [content pack spec](specs/content-pack/v1.md#the-payload).
 
 Stories and feedback lines are copied into the hub's database, marked with the pack, and replaced when the pack changes; lines the AI wrote stay. An audio pack's `manifest.json` replaces the app's for that language; a file it names that the pack doesn't hold is served from the app. (Pack recordings need the built app: under Vite in development, `/audio` is Vite's.)
 

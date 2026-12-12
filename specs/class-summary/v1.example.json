@@ -1,0 +1,23 @@
+{
+  "hub": "kD3b7kGQbW0n2ZQ6m0m3cX4cY0hJ5yq0dV6yV3wq2Xk=",
+  "created_at": "2026-03-16T07:30:00+00:00",
+  "items": [
+    {
+      "kind": "class-week",
+      "ref": "2/2026-03-09",
+      "payload": {
+        "class_id": 2,
+        "grade": 2,
+        "week": "2026-03-09",
+        "learners": 32,
+        "active_learners": 27,
+        "minutes": 412,
+        "sessions": 61,
+        "mastered": { "add-within-10": 24, "add-within-20": 11 },
+        "top_mistakes": ["forgot-to-regroup", "joined-digits"],
+        "pre_average": 58,
+        "post_average": null
+      }
+    }
+  ]
+}

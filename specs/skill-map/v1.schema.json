@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcx.readthedocs.io/en/stable/specs/skill-map/v1.schema.json",
+  "title": "ARCx skill map file, version 1",
+  "description": "One YAML file of the skill map: the skills of one CBE sub-strand, in teaching order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["strand", "substrand", "skills"],
+  "properties": {
+    "strand": { "enum": ["numbers", "measurement", "geometry"], "description": "The CBE strand" },
+    "substrand": { "$ref": "#/$defs/id", "description": "The CBE sub-strand, such as addition" },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "grade", "numbers", "description", "examples"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id", "description": "Never changes once shipped: learners' progress is kept under it" },
+          "name": { "type": "string", "minLength": 1 },
+          "grade": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "requires": { "type": "array", "items": { "$ref": "#/$defs/id" }, "default": [] },
+          "numbers": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "max"],
+            "properties": {
+              "min": { "type": "integer", "minimum": 0 },
+              "max": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "examples": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+  }
+}

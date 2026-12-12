@@ -1,0 +1,24 @@
+{
+  "files": {
+    "feedback/lines.json": {
+      "sha256": "c0748c3e35f6b0cb1131094419de050856f5325e3ed5a76bb316dce0bdd4f613",
+      "size": 920
+    },
+    "skills/addition.yaml": {
+      "sha256": "74ced97908c53bf99e9b36874661f41228d0c22b7939c3babbdb6323e34735f3",
+      "size": 1834
+    },
+    "stories/addition.json": {
+      "sha256": "a014ed9a8ba312c96b9df1dc58850947c6622178e9526dbfda8e8d47f8f459e7",
+      "size": 2210
+    }
+  },
+  "format": 1,
+  "id": "kenya-g1",
+  "kind": "content",
+  "languages": [
+    "en"
+  ],
+  "min_app_version": "0.20.0",
+  "version": "1.0.0"
+}

@@ -1,0 +1,61 @@
+{
+  "@context": "https://w3id.org/xapi/profiles/context",
+  "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/",
+  "type": "Profile",
+  "conformsTo": "https://w3id.org/xapi/profiles#1.0",
+  "prefLabel": { "en": "ARCx answers" },
+  "definition": { "en": "How ARCx, an offline maths tutor for Kenyan Lower Primary (Grades 1-3), records a learner's answer to a practice or placement problem. Learners are identified only by a code made for each export." },
+  "seeAlso": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/",
+  "author": { "type": "Organization", "name": "ARCx contributors", "url": "https://github.com/snipher-marube/arcx" },
+  "versions": [
+    { "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/", "generatedAtTime": "2026-12-12T00:00:00Z" }
+  ],
+  "concepts": [
+    {
+      "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/activity-types/skill",
+      "type": "ActivityType",
+      "inScheme": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/",
+      "prefLabel": { "en": "skill" },
+      "definition": { "en": "One small skill from the ARCx skill map, such as add-within-10. The problem's parent activity." }
+    },
+    {
+      "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/extensions/misconception",
+      "type": "ResultExtension",
+      "inScheme": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/",
+      "prefLabel": { "en": "misconception" },
+      "definition": { "en": "The id, from the ARCx misconception catalogue, of the mistake a wrong answer most likely shows. Absent when the answer is right or no known mistake fits." },
+      "inlineSchema": "{\"type\": \"string\", \"pattern\": \"^[a-z0-9]+(-[a-z0-9]+)*$\"}"
+    },
+    {
+      "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/extensions/placement",
+      "type": "ContextExtension",
+      "inScheme": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/",
+      "prefLabel": { "en": "placement" },
+      "definition": { "en": "true when the answer was part of a placement check (finding where a learner should start), false for practice." },
+      "inlineSchema": "{\"type\": \"boolean\"}"
+    }
+  ],
+  "templates": [
+    {
+      "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/templates/answered",
+      "type": "StatementTemplate",
+      "inScheme": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/",
+      "prefLabel": { "en": "answered a problem" },
+      "definition": { "en": "A learner gave one answer to one problem. A problem answered twice gives two statements." },
+      "verb": "http://adlnet.gov/expapi/verbs/answered",
+      "objectActivityType": "http://adlnet.gov/expapi/activities/question",
+      "contextParentActivityType": ["https://arcx.readthedocs.io/en/stable/specs/xapi/activity-types/skill"],
+      "rules": [
+        { "location": "$.actor.account.name", "presence": "included" },
+        { "location": "$.actor.name", "presence": "excluded" },
+        { "location": "$.actor.mbox", "presence": "excluded" },
+        { "location": "$.actor.mbox_sha1sum", "presence": "excluded" },
+        { "location": "$.actor.openid", "presence": "excluded" },
+        { "location": "$.result.success", "presence": "included" },
+        { "location": "$.result.response", "presence": "included" },
+        { "location": "$.context.extensions['https://arcx.readthedocs.io/en/stable/specs/xapi/extensions/placement']", "presence": "included" },
+        { "location": "$.context.contextActivities.category[*].id", "any": ["https://arcx.readthedocs.io/en/stable/specs/xapi/v1/"] }
+      ]
+    }
+  ]
+}

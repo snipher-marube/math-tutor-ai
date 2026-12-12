@@ -1,0 +1,36 @@
+{
+  "id": "2f0b6c1e-8a4d-5c3b-9e7f-1a2b3c4d5e6f",
+  "actor": {
+    "objectType": "Agent",
+    "account": { "homePage": "https://arcx.readthedocs.io/en/stable/specs/xapi/learner", "name": "6c1f0e9a2b7d4c3e8f5a1b0d" }
+  },
+  "verb": { "id": "http://adlnet.gov/expapi/verbs/answered", "display": { "en-US": "answered" } },
+  "object": {
+    "objectType": "Activity",
+    "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/activities/problem/b8e2d47c90a13f5e6d21c0a9",
+    "definition": { "type": "http://adlnet.gov/expapi/activities/question", "name": { "en": "27 + 15 = ?" } }
+  },
+  "result": {
+    "success": false,
+    "response": "32",
+    "extensions": { "https://arcx.readthedocs.io/en/stable/specs/xapi/extensions/misconception": "forgot-to-regroup" }
+  },
+  "context": {
+    "platform": "ARCx 0.21.0",
+    "language": "en",
+    "contextActivities": {
+      "parent": [
+        {
+          "objectType": "Activity",
+          "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/activities/skill/add-within-100-with-regrouping",
+          "definition": { "type": "https://arcx.readthedocs.io/en/stable/specs/xapi/activity-types/skill", "name": { "en": "Add within 100 with regrouping" } }
+        }
+      ],
+      "category": [
+        { "objectType": "Activity", "id": "https://arcx.readthedocs.io/en/stable/specs/xapi/v1/", "definition": { "type": "http://adlnet.gov/expapi/activities/profile" } }
+      ]
+    },
+    "extensions": { "https://arcx.readthedocs.io/en/stable/specs/xapi/extensions/placement": false }
+  },
+  "timestamp": "2027-02-03T08:14:52+00:00"
+}

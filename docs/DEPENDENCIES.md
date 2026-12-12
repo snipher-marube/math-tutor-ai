@@ -26,7 +26,7 @@ A school can choose another model with `OLLAMA_MODEL`; check that model's own li
 | [tzdata](https://github.com/python/tzdata) | Apache-2.0 | Time zones on computers without them (Windows) |
 | SQLite (in Python) | Public domain | The database |
 
-To build and test only (not shipped): [pytest](https://pytest.org) (MIT), [Ruff](https://docs.astral.sh/ruff/) (MIT), [PyInstaller](https://pyinstaller.org) (GPL-2.0 with an exception that lets it build programs under any licence), [uv](https://docs.astral.sh/uv/) (MIT or Apache-2.0).
+To build and test only (not shipped): [pytest](https://pytest.org) (MIT), [jsonschema](https://github.com/python-jsonschema/jsonschema) (MIT; checks files against [the specs](specs/README.md), with referencing and jsonschema-specifications, MIT, rpds-py, MIT, and attrs, MIT), [Ruff](https://docs.astral.sh/ruff/) (MIT), [PyInstaller](https://pyinstaller.org) (GPL-2.0 with an exception that lets it build programs under any licence), [uv](https://docs.astral.sh/uv/) (MIT or Apache-2.0).
 
 ## The web app (frontend, `frontend/package.json`)
 
