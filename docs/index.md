@@ -2,7 +2,7 @@
 
 # ARC<sub>x</sub> 🇰🇪
 
-*ARC<sub>x</sub> (Assisted Reading & Counting), formerly Tally AI and Math Tutor, is maths for Kenyan Lower Primary, Grades 1–3, that works offline.* [Learn more about the initiative](https://blwi.org/en/arcx/).
+*ARC<sub>x</sub> (Assisted Reading & Counting) is maths for Kenyan Lower Primary, Grades 1–3, that works offline.* [Learn more about the initiative](https://blwi.org/en/arcx/).
 
 **An open-source, offline maths tutor that helps Kenyan children in Lower Primary (Grades 1–3) *understand* maths, aligned to the Competency Based Education (CBE) curriculum.**
 
@@ -49,3 +49,11 @@ Each kind of user has a short guide: **[Who uses what](WHO_USES_WHAT.md)**.
 You don't have to write code to help: teachers, parents, designers and translators are all needed. Start with the [contributing guide](https://github.com/snipher-marube/arcx/blob/main/CONTRIBUTING.md) and the [Roadmap](ROADMAP.md).
 
 *This project is community-built and is not affiliated with or endorsed by the Kenya Institute of Curriculum Development (KICD) or the Ministry of Education.*
+
+## SDG 4: Quality Education
+
+ARC<sub>x</sub> works towards the UN's [Sustainable Development Goal 4](https://sdgs.un.org/goals/goal4), *quality education for all*. It builds early numeracy skill by skill (target 4.1), and runs offline on modest hardware with read-aloud and picture sign-in, so schools without internet and children who can't read yet can use it (4.5). Children's data stays on the school's own device (4.a; see [Privacy](PRIVACY.md)), and teachers get the plans and tools to reach every child at their own level (4.c).
+
+## Ownership and licences
+
+ARC<sub>x</sub> is open source and owned by its contributors. The code is MIT; the learning content and these docs are CC BY 4.0. Every dependency and the AI model, with their licences: [Dependencies and licences](DEPENDENCIES.md).

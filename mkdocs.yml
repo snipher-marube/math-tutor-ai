@@ -2,6 +2,7 @@ site_name: ARCₓ
 site_description: ARCₓ (Assisted Reading & Counting), an offline maths tutor for Kenyan Lower Primary learners, Grades 1–3 (CBE)
 site_url: https://arcx.readthedocs.io/en/stable/
 repo_url: https://github.com/snipher-marube/arcx
+copyright: "ARCx contributors · code MIT · content and docs CC BY 4.0"
 edit_uri: edit/main/docs/
 docs_dir: docs
 # Broken links and pages missing from nav fail the build (locally and on Read the Docs).
@@ -66,5 +67,8 @@ nav:
       - API: API.md
       - Packs: PACKS.md
       - Releasing: RELEASING.md
+  - About:
+      - Privacy and data protection: PRIVACY.md
+      - Dependencies and licences: DEPENDENCIES.md
   - Roadmap: ROADMAP.md
   - Build plan: BUILD_PLAN.md

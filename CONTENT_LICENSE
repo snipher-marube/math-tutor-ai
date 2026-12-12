@@ -1,0 +1,41 @@
+ARCx content licence
+====================
+
+The software (the code) is under the MIT licence: see LICENSE.
+
+The learning content and the documentation are under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 ARCx contributors
+
+You may share and adapt this content for any purpose, including commercially,
+as long as you give appropriate credit ("ARCx contributors", with a link to
+https://github.com/snipher-marube/arcx), link to the licence, and say whether
+you made changes.
+
+Content covered by CC BY 4.0
+----------------------------
+
+Each of these folders also holds a README.md that says so, except
+frontend/public/audio/, whose files are served to devices exactly as they are.
+
+  backend/skills/          the skill map: skills, steps, hints (YAML)
+  backend/misconceptions/  common mistakes and how to explain them (YAML)
+  backend/assessment/      the term assessment item bank (YAML)
+  backend/prompts/         the AI model's instructions (plain text)
+  backend/locales/         words a child reads that the backend writes (JSON)
+  frontend/src/locales/    the app's words (JSON)
+  frontend/public/audio/   read-aloud recordings and their manifest
+  backend/eval/cases.yaml  the AI evaluation set
+  docs/                    the documentation, including the manuals
+  docs/assets/             the ARCx logos and icons (also packaging/icons/,
+                           frontend/public/*.png, frontend/src/assets/)
+
+Content packs (.arcxpack files, docs/PACKS.md) made from this content are
+under CC BY 4.0 too, unless the pack says otherwise.
+
+Everything else in this repository is code, under the MIT licence (LICENSE).
+Third-party software and the AI model keep their own licences: see
+docs/DEPENDENCIES.md.
