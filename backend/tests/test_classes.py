@@ -121,3 +121,47 @@ def test_two_classes_see_their_own_learners_and_overview():
     assert names("/api/overview?class_id=1") == ["Simba"]
     assert names(f"/api/overview?class_id={other['id']}") == ["Amina"]
     assert names("/api/overview") == ["Amina", "Simba"]  # one class: as before
+
+
+# --- Moving a learner to another class --------------------------------------------
+
+
+def test_a_learner_moves_to_another_class_and_stays_the_same_learner():
+    east = _class("Grade 2 East")
+    simba = _learner("Simba")  # in "My class"
+    res = client.put(f"/api/learners/{simba['public_id']}/class", json={"class_id": east["id"]})
+    assert res.status_code == 200, res.text
+    moved = res.json()
+    assert moved["class_id"] == east["id"]
+    assert (moved["public_id"], moved["pictures"]) == (simba["public_id"], simba["pictures"])
+    in_east = client.get(f"/api/learners?class_id={east['id']}").json()
+    assert [learner["nickname"] for learner in in_east] == ["Simba"]
+    assert client.get("/api/learners?class_id=1").json() == []
+
+
+def test_a_move_is_refused_when_the_class_has_that_nickname_already():
+    east = _class("Grade 2 East")
+    _learner("Simba", east["id"])
+    other = _learner("simba")  # nicknames are unique per class, ignoring case
+    res = client.put(f"/api/learners/{other['public_id']}/class", json={"class_id": east["id"]})
+    assert res.status_code == 409
+    assert client.get(f"/api/learners/{other['public_id']}").json()["class_id"] == 1
+
+
+def test_moving_to_an_unknown_class_or_an_unknown_learner_is_404():
+    simba = _learner("Simba")
+    assert (
+        client.put(f"/api/learners/{simba['public_id']}/class", json={"class_id": 99}).status_code
+        == 404
+    )
+    unknown = "4f6c1c2e-0000-4000-8000-00000000ffff"
+    assert client.put(f"/api/learners/{unknown}/class", json={"class_id": 1}).status_code == 404
+
+
+@pytest.mark.real_pins
+def test_moving_a_learner_needs_the_pin(monkeypatch):
+    monkeypatch.setattr(settings, "ARCX_ADMIN_PIN", "2580")
+    res = client.put(
+        "/api/learners/4f6c1c2e-0000-4000-8000-000000000001/class", json={"class_id": 1}
+    )
+    assert res.status_code == 401

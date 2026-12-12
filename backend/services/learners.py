@@ -137,6 +137,16 @@ class LearnerStore:
                 "UPDATE learners SET pictures = ? WHERE id = ?", (random_pictures(), learner_id)
             )
 
+    def move(self, learner_id: int, class_id: int) -> None:
+        """Put the learner in another class, keeping all their progress."""
+        try:
+            with self._db.connect() as conn:
+                conn.execute(
+                    "UPDATE learners SET class_id = ? WHERE id = ?", (class_id, learner_id)
+                )
+        except sqlite3.IntegrityError as e:  # that class has a learner with this nickname
+            raise NicknameTakenError(str(learner_id)) from e
+
     def list(self, class_id: int | None = None) -> list[Learner]:
         """Every learner, or only those in one class."""
         with self._db.connect() as conn:

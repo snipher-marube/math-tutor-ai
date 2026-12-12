@@ -591,7 +591,9 @@
     "newPictures": "New pictures",
     "print": "Print the cards",
     "picturesFor": "{name}'s secret pictures",
-    "deviceClass": "Cards this device shows:"
+    "deviceClass": "Cards this device shows:",
+    "classOf": "Class for {name}",
+    "moved": "{name} is now in {class}. Their progress and pictures stay the same."
   },
   "pictures": {
     "title": "Tap your 3 secret pictures, in order",

@@ -359,6 +359,33 @@ def new_pictures(learner_id: LearnerId, store: LearnerStoreDep) -> LearnerOut:
     return _out(learner, True)
 
 
+class MoveIn(BaseModel):
+    class_id: int
+
+
+@router.put(
+    "/{learner_id}/class",
+    response_model=LearnerOut,
+    dependencies=[Depends(require_grown_up)],
+    responses={
+        404: {"description": "Learner or class not found"},
+        409: {"description": "That class already has a learner with this nickname"},
+    },
+)
+def move_learner(
+    learner_id: LearnerId, body: MoveIn, store: LearnerStoreDep, classes: ClassStoreDep
+) -> LearnerOut:
+    """Move a learner to another class. Their progress, pictures and card stay the same."""
+    _get_or_404(store, learner_id)
+    if classes.get(body.class_id) is None:
+        raise HTTPException(404, "Class not found")
+    try:
+        store.move(learner_id, body.class_id)
+    except NicknameTakenError:
+        raise HTTPException(409, "That class already has a learner with this nickname.") from None
+    return _out(_get_or_404(store, learner_id), True)
+
+
 @router.get("/{learner_id}", response_model=LearnerOut)
 def get_learner(
     learner_id: LearnerId,

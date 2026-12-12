@@ -14,7 +14,7 @@ The PIN keeps working in that browser tab for 8 hours, or until the hub restarts
 
 ## Before the first lesson
 
-1. **More than one class on this hub?** Under **Classes**, rename "My class" to your class (for example *Grade 2 East*) and choose its grade. Then press **Make the class** for each other class. On each tablet, choose your class under **Cards this device shows**: that tablet then shows only your class's cards, and the cards you make there go into your class.
+1. **More than one class on this hub?** Under **Classes**, rename "My class" to your class (for example *Grade 2 East*) and choose its grade. Then press **Make the class** for each other class. On each tablet, choose your class under **Cards this device shows**: that tablet then shows only your class's cards, and the cards you make there go into your class. A card made in the wrong class? On **Learners and their pictures**, choose the right class on that child's row: their progress and pictures stay the same.
 2. **Make a card for each child.** Open **Learners and their pictures**:
    - Type a **nickname**. Never use a real name. Use letters only, and give each child a different one.
    - Choose **their animal**, then press **Make the card**.
