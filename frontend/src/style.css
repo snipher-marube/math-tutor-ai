@@ -266,7 +266,7 @@ button.quiet[aria-pressed='true'] {
   font-weight: 500;
 }
 
-.frame :where(select, input[type='text']) {
+.frame :where(select, input:not([type]), input[type='text']) {
   min-block-size: var(--target-size);
   padding: 0 12px;
   border: 1px solid var(--hairline);

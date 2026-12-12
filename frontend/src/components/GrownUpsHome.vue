@@ -23,6 +23,32 @@ const chosenClass = computed(() =>
   classes.value.length > 1 ? (classes.value.find((c) => c.id === classId.value) ?? classes.value[0]) : null,
 )
 watch(classId, (id) => localStorage.setItem('arcx-class', String(id)))
+// The class at a glance, under the heading: its learners and who practised this week.
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
+const overview = ref(null)
+const summary = computed(() => {
+  const shown = chosenClass.value ?? classes.value[0]
+  const parts = [shown?.name, t('teacherHome.learners', { count: learners.value.length })]
+  if (overview.value && learners.value.length) {
+    const recent = overview.value.learners.filter(
+      (l) => l.last_practised && Date.now() - Date.parse(l.last_practised) < WEEK_MS,
+    ).length
+    parts.push(t('teacherHome.practised', { count: recent }))
+  }
+  return parts.filter(Boolean).join(' · ')
+})
+async function loadOverview() {
+  overview.value = null
+  try {
+    overview.value = await api.overview(chosenClass.value?.id ?? null)
+  } catch {
+    // The summary just leaves out who practised.
+  }
+}
+watch(() => chosenClass.value?.id, () => grownUps.can('teacher') && loadOverview())
+// The new-card form: open while the class has no cards, folded away once it has.
+const making = ref(false)
+
 const learners = computed(() =>
   chosenClass.value
     ? allLearners.value.filter((l) => l.class_id === chosenClass.value.id)
@@ -133,6 +159,7 @@ onMounted(async () => {
     const [list, found] = await Promise.all([api.listLearners(), api.classes()])
     allLearners.value = list
     classes.value = found ?? []
+    if (grownUps.can('teacher') && classes.value.length <= 1) loadOverview()
   } catch {
     // Never in the way: the tiles that need learners stay hidden.
   }
@@ -142,6 +169,15 @@ onMounted(async () => {
 <template>
   <section class="home">
     <h1 v-if="grownUps.who()">{{ t('frame.home', { role: t(`roles.${grownUps.who()}`) }) }}</h1>
+    <div v-if="grownUps.can('teacher')" class="summary">
+      <p>{{ summary }}</p>
+      <label v-if="classes.length > 1" class="device-class">
+        {{ t('learners.deviceClass') }}
+        <select :value="chosenClass?.id" @change="classId = Number($event.target.value)">
+          <option v-for="c in classes" :key="c.id" :value="c.id">{{ c.name }}</option>
+        </select>
+      </label>
+    </div>
   <div class="panel">
       <UpdateNotice v-if="updateStatus && grownUps.can('hub')" :status="updateStatus" />
 
@@ -262,12 +298,6 @@ onMounted(async () => {
 
       <section v-if="grownUps.can('teacher')" class="cards">
         <h2>{{ t('learners.title') }}</h2>
-        <label v-if="classes.length > 1" class="device-class">
-          {{ t('learners.deviceClass') }}
-          <select :value="chosenClass?.id" @change="classId = Number($event.target.value)">
-            <option v-for="c in classes" :key="c.id" :value="c.id">{{ c.name }}</option>
-          </select>
-        </label>
         <p class="note">{{ t('learners.note') }} {{ t('picker.checkLevelHint') }}</p>
         <p v-if="made" class="made" role="status">
           {{ t('learners.made', { name: made.nickname }) }}
@@ -306,10 +336,15 @@ onMounted(async () => {
             </span>
           </li>
         </ul>
-        <button v-if="learners.length" type="button" class="print" @click="print()">
-          <Icon name="printer" /> {{ t('learners.print') }}
-        </button>
-        <NewLearner :class-id="chosenClass?.id ?? null" @created="created" />
+        <div v-if="learners.length" class="card-actions">
+          <button type="button" class="print" @click="print()">
+            <Icon name="printer" /> {{ t('learners.print') }}
+          </button>
+          <button v-if="!making" type="button" class="make" @click="making = true">
+            <Icon name="plus" /> {{ t('learners.add') }}
+          </button>
+        </div>
+        <NewLearner v-if="!learners.length || making" :class-id="chosenClass?.id ?? null" @created="created" />
       </section>
 
       <ClassesPanel v-if="grownUps.can('teacher')" :classes="classes" @changed="classes = $event" />
@@ -327,10 +362,16 @@ onMounted(async () => {
   margin: 0;
 }
 
+/* One card per part: teaching, learners, classes, and for the hub admin its own parts. */
 .panel {
   display: grid;
-  gap: 24px;
-  margin-block-start: 8px;
+  gap: 16px;
+}
+
+.panel > section {
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0; /* a long row wraps instead of widening the card past a phone's screen */
   padding: 20px;
   border: 1px solid var(--hairline);
   border-radius: 14px;
@@ -338,19 +379,33 @@ onMounted(async () => {
   color: var(--text);
 }
 
-.panel section {
-  display: grid;
-  gap: 10px;
+.panel :deep(h2) {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
 }
 
-.panel h2 {
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.summary p {
   margin: 0;
   color: var(--text-2);
-  font-size: 13px;
-  font-weight: 500;
 }
 
-.panel .note {
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel :deep(.note) {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
@@ -447,8 +502,6 @@ onMounted(async () => {
 
 .levels {
   display: grid;
-  max-block-size: 240px;
-  overflow-y: auto;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -457,6 +510,7 @@ onMounted(async () => {
 
 .levels li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -476,12 +530,14 @@ onMounted(async () => {
 }
 
 .secret {
+  white-space: nowrap;
   font-size: 1.4rem;
   letter-spacing: 0.2em;
 }
 
 .row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -502,15 +558,16 @@ onMounted(async () => {
 @media print {
   .panel > section:not(.cards),
   .home > h1,
+  .summary,
   .cards > .note,
   .cards button,
   .cards .new,
   .made {
     display: none;
   }
-  .levels {
-    max-block-size: none;
-    overflow: visible;
+  .panel > section {
+    border: 0;
+    padding: 0;
   }
   .levels li {
     break-inside: avoid;

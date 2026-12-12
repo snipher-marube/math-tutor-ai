@@ -12,7 +12,7 @@ vi.mock('../lib/speech.js', async (importOriginal) => {
 
 vi.mock('../lib/api.js', async (importOriginal) => ({
   ...(await importOriginal()),
-  api: { listLearners: vi.fn(), updateStatus: vi.fn(), classes: vi.fn(), aiStatus: vi.fn(), newPictures: vi.fn(), moveLearner: vi.fn(), network: vi.fn(), setNetwork: vi.fn() },
+  api: { listLearners: vi.fn(), updateStatus: vi.fn(), classes: vi.fn(), aiStatus: vi.fn(), newPictures: vi.fn(), moveLearner: vi.fn(), overview: vi.fn(), network: vi.fn(), setNetwork: vi.fn() },
 }))
 
 const AMANI = { id: 1, public_id: 'p-1', nickname: 'Amani', avatar: 'zebra', created_at: '', pictures: ['sun', 'fish', 'car'] }
@@ -49,7 +49,7 @@ describe('GrownUpsHome', () => {
     const headings = (w) => w.findAll('h2').map((h) => h.text())
     const teacher = await home({ roles: ['teacher'] })
     expect(teacher.find('h1').text()).toBe('Teacher home')
-    expect(headings(teacher)).toEqual(['Teaching', 'Learners and their pictures', 'Make a learner card', 'Classes'])
+    expect(headings(teacher)).toEqual(['Teaching', 'Learners and their pictures', 'Classes'])
     expect(teacher.text()).not.toContain('Content packs')
     expect(api.aiStatus).not.toHaveBeenCalled()
 
@@ -212,6 +212,28 @@ describe('GrownUpsHome learner cards', () => {
   it('has no class to move to with one class', async () => {
     const w = await home({ roles: ['teacher'] })
     expect(w.find('.levels .move').exists()).toBe(false)
+  })
+
+  it('says how the class is doing: its learners, and who practised this week', async () => {
+    const recently = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+    const longAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
+    api.classes.mockResolvedValue([{ id: 1, name: 'Grade 1 West' }])
+    api.overview.mockResolvedValue({
+      learners: [{ last_practised: recently }, { last_practised: longAgo }, { last_practised: null }],
+    })
+    const baraka = { ...AMANI, id: 2, nickname: 'Baraka' }
+    const chiku = { ...AMANI, id: 3, nickname: 'Chiku' }
+    const w = await home({ roles: ['teacher'], learners: [AMANI, baraka, chiku] })
+    expect(w.find('.summary').text()).toBe('Grade 1 West · 3 learners · 1 practised in the last 7 days')
+  })
+
+  it('folds the new-card form away once the class has cards', async () => {
+    const w = await home({ roles: ['teacher'] })
+    expect(w.findComponent({ name: 'NewLearner' }).exists()).toBe(false)
+    await button(w, 'Make a learner card').trigger('click')
+    expect(w.findComponent({ name: 'NewLearner' }).exists()).toBe(true)
+    const empty = await home({ roles: ['teacher'], learners: [] })
+    expect(empty.findComponent({ name: 'NewLearner' }).exists()).toBe(true)
   })
 
   it('is not for the hub admin', async () => {
