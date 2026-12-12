@@ -2,12 +2,24 @@
 
 Changes in each release, in plain words. The full list of merged pull requests is on each [GitHub release](https://github.com/snipher-marube/arcx/releases).
 
-## Next release (after 0.20.0)
+## 0.21.0 (December 2026)
 
+Classes of their own, a warmer start for each lesson, a clearer teacher home, and open data.
+
+### Before you update
+
+Nothing to do: learners, their progress, classes and PINs are all kept. Learners who were in "My class" stay there until a teacher makes more classes and moves them.
+
+### What's new
+
+- **Teacher home:** one card each for teaching, learners and classes; the class at a glance at the top ("7 learners · 3 practised in the last 7 days"), with the switch for which class's cards this device shows; the whole learner list; and the new-card form folded behind **+ Make a learner card**. It fits a phone screen.
 - **Forgotten PIN:** close ARC<sub>x</sub> and run `arcx --reset-pins`, then choose new PINs. Learners are kept. Tablets are switched off until then: tick **Let tablets and phones connect** again.
 - **Classes screen:** make a class for each class on the hub, rename one, set its grade, or delete an empty one (under **For teachers and parents**). Before, every learner was in "My class". A learner can move to another class from their row on **Learners and their pictures**, keeping their progress.
 - **Welcome back:** each session after the first starts with a short hello: the child's animal, their stars, the warm-up and today's skill, read aloud. One tap starts the lesson.
 - **Open data:** whoever runs the hub can download a year of weekly class totals as a file to publish (**School usage**, then **Download open data**): no names or ids, and nothing that counts fewer than 5 learners. It works with sending to the county switched off.
+- **New logo** in the app, the installers and the docs.
+- **Download page** in the docs, with one-click links to the latest Windows installer, Linux package and Raspberry Pi 5 hub image.
+- **Privacy and licences:** [Privacy and data protection](PRIVACY.md) (against Kenya's Data Protection Act 2019) and [Dependencies and licences](DEPENDENCIES.md). The code stays MIT; the learning content and docs are now marked CC BY 4.0.
 - **Step-by-step manuals:** [a Linux computer as the hub](manuals/linux-hub.md), [teachers](manuals/teachers.md), [helping children use it](manuals/learners.md) and [parents](manuals/parents.md).
 
 ## 0.20.0 (December 2026)
