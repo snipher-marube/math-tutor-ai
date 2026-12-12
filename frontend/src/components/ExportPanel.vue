@@ -39,6 +39,21 @@ async function lookOnUsb() {
   }
 }
 
+async function downloadOpenData() {
+  busy.value = true
+  error.value = ''
+  try {
+    const data = await api.openData()
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
+    Object.assign(document.createElement('a'), { href: url, download: `arcx-open-data-${data.made_on}.json` }).click()
+    URL.revokeObjectURL(url)
+  } catch (e) {
+    error.value = e.message
+  } finally {
+    busy.value = false
+  }
+}
+
 onMounted(() => run(async () => null))
 </script>
 
@@ -80,6 +95,12 @@ onMounted(() => run(async () => null))
         </template>
       </template>
     </template>
+
+    <h3>{{ t('usage.export.openTitle') }}</h3>
+    <p class="muted">{{ t('usage.export.openLead') }}</p>
+    <button type="button" class="open-data" :disabled="busy" @click="downloadOpenData">
+      <Icon name="download" /> {{ t('usage.export.openData') }}
+    </button>
   </article>
 </template>
 
@@ -95,8 +116,14 @@ onMounted(() => run(async () => null))
 }
 
 h2,
+h3,
 p {
   margin: 0;
+}
+
+h3 {
+  margin-block-start: 8px;
+  font-size: 15px;
 }
 
 h2 {

@@ -112,6 +112,30 @@ def refresh(db: Database, skill_ids: list[str], timezone: str, weeks: int = 8) -
     return written
 
 
+OPEN_DATA_WEEKS = 52
+
+
+def open_data(db: Database, skills: list, timezone: str, version: str) -> dict:
+    """Every class's weekly totals for the last year, for anyone to publish: the same rows
+    as the county's summaries, so no names, ids or count of fewer than MIN_LEARNERS."""
+    weeks = finished_weeks(timezone, OPEN_DATA_WEEKS)
+    return {
+        "format": "arcx-open-data-1",
+        "about": (
+            f"Weekly class totals from one ARCx hub, for the last {OPEN_DATA_WEEKS} finished"
+            f" weeks. No names, nicknames or learner ids; a number that would count fewer than"
+            f" {MIN_LEARNERS} learners is null or left out. class_id is this hub's number for"
+            " the class. See docs/PRIVACY.md."
+        ),
+        "app_version": version,
+        "made_on": review.today(timezone).isoformat(),
+        "timezone": timezone,
+        "min_learners": MIN_LEARNERS,
+        "skills": [{"id": s.id, "name": s.name, "grade": s.grade} for s in skills],
+        "weeks": class_weeks(db, [s.id for s in skills], weeks, timezone),
+    }
+
+
 # --- Helpers ----------------------------------------------------------------------------
 
 

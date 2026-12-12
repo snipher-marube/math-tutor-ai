@@ -152,6 +152,7 @@ export const api = {
   rollbackPack: (kind) => request('POST', `/packs/${kind}/rollback`),
   usage: (weeks = 8) => request('GET', `/usage?weeks=${weeks}`),
   exports: () => request('GET', '/exports'),
+  openData: () => request('GET', '/exports/open-data'),
   exportUsbFolders: () => request('GET', '/exports/usb'),
   exportToUsb: (path) => request('POST', '/exports/usb', { path }),
   uploadExport: () => request('POST', '/exports/upload'),

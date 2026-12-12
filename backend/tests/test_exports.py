@@ -134,3 +134,20 @@ def test_exports_are_for_grown_ups(monkeypatch):
     monkeypatch.setattr(settings, "ARCX_ADMIN_PIN", "0123")
     assert client.get("/api/exports").status_code == 401
     assert client.post("/api/exports/upload").status_code == 401
+
+
+def test_open_data_downloads_while_county_export_is_off(school, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(settings, "TIMEZONE", "UTC")  # the fixture's "today" is 11 March, UTC
+    assert exports.why_off()
+    got = client.get("/api/exports/open-data")
+    assert got.status_code == 200
+    data = got.json()
+    assert data["format"] == "arcx-open-data-1" and data["min_learners"] == 5
+    assert len(data["weeks"]) == 52  # one class with five or more learners, a year of weeks
+    week = next(w for w in data["weeks"] if w["week"] == "2026-03-02")
+    assert week["active_learners"] == 6 and week["top_mistakes"] == ["forgot-to-regroup"]
+    text = got.text.lower()
+    for lr in school[2].list():
+        for who in (lr.nickname, lr.public_id, lr.learner_code):
+            assert who.lower() not in text
+    assert "grade 2 east" not in text  # class names stay on the hub too

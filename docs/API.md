@@ -356,7 +356,7 @@ Not grown-ups only, and not under `/api`: recordings for read-aloud, from the ac
 
 ## Exports for the county
 
-🔒 All for grown-ups. Off unless `ARCX_EXPORT` is set and the county key is in `backend/exports/county_key.txt`. See [CHILD_SAFETY.md](CHILD_SAFETY.md#data-and-privacy).
+🔒 All for whoever runs the hub. Sending to the county is off unless `ARCX_EXPORT` is set and the county key is in `backend/exports/county_key.txt`. See [CHILD_SAFETY.md](CHILD_SAFETY.md#data-and-privacy).
 
 ### `GET /api/exports`
 `{"off": "off" | "no-county-key" | null, "waiting": 8, "can_upload": true, "hub_key": "..."}`. `waiting`: weekly class summaries not yet sent (brought up to date first; 0 while off). `can_upload`: `COUNTY_URL` is set. `hub_key`: this hub's public key, which the county registers once ([county/README.md](https://github.com/snipher-marube/arcx/blob/main/county/README.md)); null while off.
@@ -366,6 +366,9 @@ Not grown-ups only, and not under `/api`: recordings for read-aloud, from the ac
 
 ### `POST /api/exports/upload`
 Sends the same file to `COUNTY_URL`: `{"summaries": 8}`. `409` while off or without `COUNTY_URL`, `502` if the county service can't be reached or refuses it (nothing is marked sent).
+
+### `GET /api/exports/open-data`
+Works whether sending to the county is on or off. Returns the last 52 finished weeks' class totals as one JSON document, for the hub's runner to save and publish: `{"format": "arcx-open-data-1", "about": "...", "app_version": "0.21.0", "made_on": "2026-12-12", "timezone": "Africa/Nairobi", "min_learners": 5, "skills": [{"id", "name", "grade"}], "weeks": [...]}`. Each item in `weeks` is the same row the county gets (`class_id`, `grade`, `week`, `learners`, `active_learners`, `minutes`, `sessions`, `mastered`, `top_mistakes`, `pre_average`, `post_average`). It holds no names, nicknames, class names, learner ids or hub key, and a number that would count fewer than 5 learners is `null` or left out (`backend/services/aggregates.py`, `open_data`). The app saves it as `arcx-open-data-<date>.json`.
 
 ## School usage
 

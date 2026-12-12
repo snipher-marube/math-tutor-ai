@@ -7,6 +7,7 @@ Changes in each release, in plain words. The full list of merged pull requests i
 - **Forgotten PIN:** close ARC<sub>x</sub> and run `arcx --reset-pins`, then choose new PINs. Learners are kept. Tablets are switched off until then: tick **Let tablets and phones connect** again.
 - **Classes screen:** make a class for each class on the hub, rename one, set its grade, or delete an empty one (under **For teachers and parents**). Before, every learner was in "My class". A learner can move to another class from their row on **Learners and their pictures**, keeping their progress.
 - **Welcome back:** each session after the first starts with a short hello: the child's animal, their stars, the warm-up and today's skill, read aloud. One tap starts the lesson.
+- **Open data:** whoever runs the hub can download a year of weekly class totals as a file to publish (**School usage**, then **Download open data**): no names or ids, and nothing that counts fewer than 5 learners. It works with sending to the county switched off.
 - **Step-by-step manuals:** [a Linux computer as the hub](manuals/linux-hub.md), [teachers](manuals/teachers.md), [helping children use it](manuals/learners.md) and [parents](manuals/parents.md).
 
 ## 0.20.0 (December 2026)
