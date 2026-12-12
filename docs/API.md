@@ -165,6 +165,9 @@ Body `{"pictures": ["sun", "fish", "car"]}`. Returns `{"token": "...", "expires_
 ### `POST /api/learners/{id}/pictures`
 🔒 New secret pictures for a learner who forgot theirs, or whose were seen. Returns the learner, with `pictures`.
 
+### `PUT /api/learners/{id}/class`
+🔒 Move a learner to another class. Body `{"class_id": 2}`. Their progress, pictures and card stay the same; returns the learner as `GET /api/learners/{id}` does for grown-ups. `404` for an unknown learner or class, `409` if that class already has a learner with this nickname (nicknames are unique per class, ignoring case). The county's weekly class totals for recent weeks are worked out again from the classes learners are in now, so the learner's recent weeks count for the new class.
+
 ### `GET /api/learners/{id}/progress`
 Totals and mastery for each skill the learner has practised, most recent first.
 ```json
