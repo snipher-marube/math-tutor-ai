@@ -382,9 +382,7 @@ def move_learner(
     try:
         store.move(learner_id, body.class_id)
     except NicknameTakenError:
-        raise HTTPException(
-            409, "That class already has a learner with this nickname."
-        ) from None
+        raise HTTPException(409, "That class already has a learner with this nickname.") from None
     return _out(_get_or_404(store, learner_id), True)
 
 
