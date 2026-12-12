@@ -662,5 +662,12 @@
     "save": "Save",
     "delete": "Delete",
     "needsName": "Give the class a name with at least one letter or number."
+  },
+  "teacherHome": {
+    "learners": {
+      "one": "{count} learner",
+      "other": "{count} learners"
+    },
+    "practised": "{count} practised in the last 7 days"
   }
 }
