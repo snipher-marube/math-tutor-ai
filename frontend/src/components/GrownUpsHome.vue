@@ -15,6 +15,7 @@ const emit = defineEmits(['check-level', 'plan', 'class-progress', 'report', 'us
 
 // The class this device was last used for, as on the card screen (LearnerPicker.vue).
 const allLearners = ref([])
+const moved = ref('') // "Amani is now in Grade 2 East."
 const classes = ref([])
 // The class this device shows on the card screen, set here by the teacher.
 const classId = ref(Number(localStorage.getItem('arcx-class')) || null)
@@ -94,6 +95,22 @@ const pictureNames = (learner) =>
 function created(learner) {
   made.value = learner
   allLearners.value = [...allLearners.value, learner]
+}
+
+// Another class: the card leaves this device's list, so say where it went.
+async function move(learner, toClass) {
+  pictureError.value = ''
+  moved.value = ''
+  try {
+    const updated = await api.moveLearner(learner.public_id, toClass)
+    allLearners.value = allLearners.value.map((l) => (l.id === updated.id ? updated : l))
+    moved.value = t('learners.moved', {
+      name: updated.nickname,
+      class: classes.value.find((c) => c.id === toClass)?.name ?? '',
+    })
+  } catch (e) {
+    pictureError.value = e.message
+  }
 }
 
 async function newPictures(learner) {
@@ -259,6 +276,7 @@ onMounted(async () => {
           </span>
         </p>
         <p v-if="pictureError" role="alert" class="error">{{ pictureError }}</p>
+        <p v-if="moved" role="status" class="note">{{ moved }}</p>
         <ul v-if="learners.length" class="levels">
           <li v-for="learner in learners" :key="learner.id">
             <span>
@@ -271,6 +289,12 @@ onMounted(async () => {
               }}</span>
             </span>
             <span class="row-actions">
+              <label v-if="classes.length > 1" class="move">
+                <span class="visually-hidden">{{ t('learners.classOf', { name: learner.nickname }) }}</span>
+                <select :value="learner.class_id" @change="move(learner, Number($event.target.value))">
+                  <option v-for="c in classes" :key="c.id" :value="c.id">{{ c.name }}</option>
+                </select>
+              </label>
               <button type="button" @click="newPictures(learner)">
                 {{ t('learners.newPictures')
                 }}<span class="visually-hidden">{{ t('picker.forLearner', { name: learner.nickname }) }}</span>

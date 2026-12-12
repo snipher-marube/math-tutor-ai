@@ -127,6 +127,7 @@ export const api = {
   learnerSignIn: async (learnerId, pictures) => {
     learnerSignIn.token = (await request('POST', `/learners/${learnerId}/sign-in`, { pictures })).token
   },
+  moveLearner: (learnerId, classId) => request('PUT', `/learners/${learnerId}/class`, { class_id: classId }),
   newPictures: (learnerId) => request('POST', `/learners/${learnerId}/pictures`),
   createLearner: (nickname, avatar, classId = null) =>
     request('POST', '/learners', { nickname, avatar, class_id: classId }),

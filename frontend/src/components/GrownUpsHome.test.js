@@ -12,7 +12,7 @@ vi.mock('../lib/speech.js', async (importOriginal) => {
 
 vi.mock('../lib/api.js', async (importOriginal) => ({
   ...(await importOriginal()),
-  api: { listLearners: vi.fn(), updateStatus: vi.fn(), classes: vi.fn(), aiStatus: vi.fn(), newPictures: vi.fn(), network: vi.fn(), setNetwork: vi.fn() },
+  api: { listLearners: vi.fn(), updateStatus: vi.fn(), classes: vi.fn(), aiStatus: vi.fn(), newPictures: vi.fn(), moveLearner: vi.fn(), network: vi.fn(), setNetwork: vi.fn() },
 }))
 
 const AMANI = { id: 1, public_id: 'p-1', nickname: 'Amani', avatar: 'zebra', created_at: '', pictures: ['sun', 'fish', 'car'] }
@@ -188,6 +188,30 @@ describe('GrownUpsHome learner cards', () => {
     expect(w.find('.made').text()).toContain("Baraka's card is ready")
     expect(w.find('.made .secret').text()).toBe('⚽🏠🍌')
     expect(w.findAll('.levels li')).toHaveLength(1)
+  })
+
+  it('moves a learner to another class, keeping their card', async () => {
+    localStorage.setItem('arcx-class', '1')
+    api.classes.mockResolvedValue([
+      { id: 1, name: 'Grade 1' },
+      { id: 2, name: 'Grade 2' },
+    ])
+    const w = await home({ roles: ['teacher'], learners: [{ ...AMANI, class_id: 1 }] })
+    const select = w.find('.levels .move select')
+    expect(select.element.value).toBe('1')
+    api.moveLearner.mockResolvedValue({ ...AMANI, class_id: 2 })
+    await select.setValue('2')
+    await flushPromises()
+    expect(api.moveLearner).toHaveBeenCalledWith('p-1', 2)
+    expect(w.find('[role=status].note').text()).toBe(
+      'Amani is now in Grade 2. Their progress and pictures stay the same.',
+    )
+    expect(w.findAll('.levels li')).toHaveLength(0) // this device shows Grade 1
+  })
+
+  it('has no class to move to with one class', async () => {
+    const w = await home({ roles: ['teacher'] })
+    expect(w.find('.levels .move').exists()).toBe(false)
   })
 
   it('is not for the hub admin', async () => {
