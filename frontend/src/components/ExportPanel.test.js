@@ -10,6 +10,7 @@ vi.mock('../lib/api.js', async (importOriginal) => ({
     exportUsbFolders: vi.fn(),
     exportToUsb: vi.fn(),
     uploadExport: vi.fn(),
+    openData: vi.fn(),
   },
 }))
 
@@ -28,11 +29,25 @@ describe('ExportPanel', () => {
     api.exports.mockResolvedValue(ON)
   })
 
-  it('says sending is off, with no buttons, when the hub is not set up for it', async () => {
+  it('says sending is off, with only the open data button, when the hub is not set up for it', async () => {
     api.exports.mockResolvedValue({ off: 'off', waiting: 0, can_upload: false })
     const w = await mountPanel()
     expect(w.text()).toContain('switched off on this hub')
-    expect(w.findAll('button')).toHaveLength(0)
+    expect(w.findAll('button').map((b) => b.text())).toEqual(['Download open data'])
+  })
+
+  it('saves the open data as a file, even while sending is off', async () => {
+    api.exports.mockResolvedValue({ off: 'off', waiting: 0, can_upload: false })
+    api.openData.mockResolvedValue({ format: 'arcx-open-data-1', made_on: '2026-12-12', weeks: [] })
+    URL.createObjectURL = vi.fn(() => 'blob:x')
+    URL.revokeObjectURL = vi.fn()
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    const w = await mountPanel()
+    await button(w, 'Download open data').trigger('click')
+    await flushPromises()
+    expect(click).toHaveBeenCalledOnce()
+    expect(click.mock.contexts[0].download).toBe('arcx-open-data-2026-12-12.json')
+    expect(w.find('[role="alert"]').exists()).toBe(false)
   })
 
   it('says when the county key is missing', async () => {

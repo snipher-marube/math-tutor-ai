@@ -199,7 +199,8 @@ def test_make_start_refuses_hub_mode_without_a_pin(tmp_path):
 
 TEACHING = [("get", "/api/overview"), ("delete", "/api/learners/{id}/progress")]
 RUNNING = [("get", "/api/packs"), ("get", "/api/hub/health"), ("get", "/api/usage"),
-           ("get", "/api/exports"), ("post", "/api/update/install")]  # fmt: skip
+           ("get", "/api/exports"), ("get", "/api/exports/open-data"),
+           ("post", "/api/update/install")]  # fmt: skip
 
 
 @pytest.fixture

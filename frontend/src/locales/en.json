@@ -547,7 +547,10 @@
       "uploaded": "Sent {count} totals to the county.",
       "nothing": "Nothing new to send.",
       "hubKey": "This hub's key",
-      "hubKeyHelp": "Give it to the county once, so they accept this hub's files."
+      "hubKeyHelp": "Give it to the county once, so they accept this hub's files.",
+      "openTitle": "Open data",
+      "openLead": "The same weekly class totals for the last year, as a file anyone can read, for the school or county to publish: no names, and nothing that counts fewer than 5 learners.",
+      "openData": "Download open data"
     }
   },
   "packs": {

@@ -10,8 +10,9 @@ from pydantic import BaseModel, Field
 
 from config import settings
 from dependencies import SkillMapDep, get_db, require_hub_runner
-from services import exports
+from services import aggregates, exports
 from services.db import Database
+from version import VERSION
 
 router = APIRouter(
     prefix="/api/exports", tags=["exports"], dependencies=[Depends(require_hub_runner)]
@@ -54,6 +55,13 @@ def status(skill_map: SkillMapDep, db: DbDep) -> ExportsOut:
         can_upload=settings.COUNTY_URL is not None,
         hub_key=None if off else exports.hub_public_key(),
     )
+
+
+@router.get("/open-data")
+def open_data(skill_map: SkillMapDep, db: DbDep) -> dict:
+    """Weekly class totals with nothing that identifies a learner, for the hub's runner to
+    publish as open data. Saved by the grown-up; works whether county export is on or off."""
+    return aggregates.open_data(db, list(skill_map), settings.TIMEZONE, VERSION)
 
 
 @router.get("/usb", response_model=list[str])
