@@ -74,6 +74,9 @@ def test_the_case_export_holds_every_skill_and_prerequisite():
     child = sum(a["associationType"] == "isChildOf" for a in pkg["CFAssociations"])
     assert child == len(items)  # every item has exactly one parent
     assert len({a["identifier"] for a in pkg["CFAssociations"]}) == len(pkg["CFAssociations"])
+    # CASE 1.0 refuses these inside a package (1EdTech's schema, specs/skill-map/v1.md)
+    assert "CFPackageURI" not in pkg["CFDocument"]
+    assert not any("CFDocumentURI" in x for x in pkg["CFItems"] + pkg["CFAssociations"])
 
 
 def test_xapi_statements_match_the_profile_and_say_nothing_about_who(school):  # noqa: F811

@@ -54,7 +54,6 @@ def package(skill_map: SkillMap, changed: str) -> dict:
                 "CFItemTypeURI": _link(kind, types[kind]),
                 "educationLevel": [f"{g:02d}" for g in sorted(grades)],
                 "language": "en",
-                "CFDocumentURI": doc,
                 "lastChangeDateTime": changed,
             }
         )
@@ -68,7 +67,6 @@ def package(skill_map: SkillMap, changed: str) -> dict:
             "associationType": kind,
             "originNodeURI": _link(origin_title, origin),
             "destinationNodeURI": _link(destination_title, destination),
-            "CFDocumentURI": doc,
             "lastChangeDateTime": changed,
         }
         if order is not None:
@@ -111,7 +109,6 @@ def package(skill_map: SkillMap, changed: str) -> dict:
             "adoptionStatus": "Draft",
             "notes": "Community-built; not affiliated with or endorsed by KICD.",
             "licenseURI": _link("CC BY 4.0", licence_id),
-            "CFPackageURI": doc,
             "lastChangeDateTime": changed,
         },
         "CFItems": items,
