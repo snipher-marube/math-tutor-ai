@@ -648,5 +648,17 @@
     "warmUp": "First, a quick warm-up: {skill}.",
     "today": "Today: {skill}.",
     "go": "Let's go →"
+  },
+  "classes": {
+    "title": "Classes",
+    "note": "Every hub starts with one class. Make one for each class that uses this hub: then each device chooses its class under \"Cards this device shows\", and new cards go into that class. A class can be deleted once it has no learners.",
+    "name": "Class name",
+    "example": "For example, Grade 2 East",
+    "grade": "Grade",
+    "mixed": "Mixed grades",
+    "add": "Make the class",
+    "save": "Save",
+    "delete": "Delete",
+    "needsName": "Give the class a name with at least one letter or number."
   }
 }

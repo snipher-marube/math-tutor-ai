@@ -8,6 +8,7 @@ import { speechAvailable } from '../lib/speech.js'
 import { t } from '../lib/i18n.js'
 import Icon from './Icon.vue'
 import NewLearner from './NewLearner.vue'
+import ClassesPanel from './ClassesPanel.vue'
 import UpdateNotice from './UpdateNotice.vue'
 
 const emit = defineEmits(['check-level', 'plan', 'class-progress', 'report', 'usage', 'packs', 'health', 'teach', 'timer'])
@@ -286,6 +287,8 @@ onMounted(async () => {
         </button>
         <NewLearner :class-id="chosenClass?.id ?? null" @created="created" />
       </section>
+
+      <ClassesPanel v-if="grownUps.can('teacher')" :classes="classes" @changed="classes = $event" />
     </div>
   </section>
 </template>

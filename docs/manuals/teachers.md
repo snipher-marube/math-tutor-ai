@@ -14,12 +14,13 @@ The PIN keeps working in that browser tab for 8 hours, or until the hub restarts
 
 ## Before the first lesson
 
-1. **Make a card for each child.** Open **Learners and their pictures**:
+1. **More than one class on this hub?** Under **Classes**, rename "My class" to your class (for example *Grade 2 East*) and choose its grade. Then press **Make the class** for each other class. On each tablet, choose your class under **Cards this device shows**: that tablet then shows only your class's cards, and the cards you make there go into your class.
+2. **Make a card for each child.** Open **Learners and their pictures**:
    - Type a **nickname**. Never use a real name. Use letters only, and give each child a different one.
    - Choose **their animal**, then press **Make the card**.
    - ARC<sub>x</sub> shows the child's **3 secret pictures**, in order.
-2. **Print the cards** (same screen). Each card shows the child's nickname, animal and pictures. Cut them out and give each child theirs, or show each child on the screen.
-3. **Show each child how to sign in.** Tap their card, then their 3 pictures, left to right. The [learners' manual](learners.md) has a short script for this.
+3. **Print the cards** (same screen). Each card shows the child's nickname, animal and pictures. Cut them out and give each child theirs, or show each child on the screen.
+4. **Show each child how to sign in.** Tap their card, then their 3 pictures, left to right. The [learners' manual](learners.md) has a short script for this.
 
 ## The first lesson
 

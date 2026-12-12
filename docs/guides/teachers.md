@@ -15,6 +15,7 @@ Step by step, from the first day to the end of the year: the [teachers' manual](
 | **Term report** | Start a pre or post assessment for the class, then print the term's report |
 | **Teach the class** | One skill on the projector, with worksheets to print |
 | **Station timer** | Rotate groups between stations |
+| **Classes** | Make a class for each class on the hub, rename one, set its grade, or delete an empty one |
 | **Learners and their pictures** | With several classes, choose the class this device's card screen shows. Make each child's card (a nickname, never a real name, and an animal), see their 3 secret pictures, give **New pictures** when one forgets, **Print the cards** to hand out, and re-run a learner's placement check |
 
 Class progress also warns from 1 October that the class's learners will be deleted on 1 January (the end of their school year), with **Keep the class** to keep it another year.
