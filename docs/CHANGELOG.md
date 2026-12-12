@@ -2,6 +2,11 @@
 
 Changes in each release, in plain words. The full list of merged pull requests is on each [GitHub release](https://github.com/snipher-marube/arcx/releases).
 
+## Next release (after 0.21.0)
+
+- **Specifications:** the formats ARC<sub>x</sub> reads and writes are now [written down](specs/README.md), each with its own version and a JSON Schema: class summaries and open data, the skill map, content packs, the misconception catalogue, and an xAPI profile for answers. CI checks every shipped file against its schema.
+- **The skill map as CASE** (`python -m tools.case`), for curriculum tools, and **answers as xAPI statements** (`python -m tools.xapi`, run on the hub), for a learning record store or research. Learners appear in the xAPI file only as a code made for that export.
+
 ## 0.21.0 (December 2026)
 
 Classes of their own, a warmer start for each lesson, a clearer teacher home, and open data.

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcx.readthedocs.io/en/stable/specs/content-pack/v1.schema.json",
+  "title": "ARCx content pack manifest (manifest.json), version 1",
+  "description": "What a signed .arcxpack holds. The signature (manifest.sig) covers this file's exact bytes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "kind", "version", "min_app_version", "languages", "files"],
+  "properties": {
+    "format": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$", "description": "The same for every version of one pack" },
+    "kind": { "enum": ["content", "audio", "app"] },
+    "version": { "$ref": "#/$defs/version", "description": "The pack's own version" },
+    "min_app_version": { "$ref": "#/$defs/version", "description": "An older app refuses the pack" },
+    "languages": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Every payload file, by its path under payload/",
+      "propertyNames": {
+        "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\:]+$",
+        "description": "Uses /; not absolute; no .. part, \\ or :"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha256", "size"],
+        "properties": {
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "size": { "type": "integer", "minimum": 0, "maximum": 209715200 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  }
+}

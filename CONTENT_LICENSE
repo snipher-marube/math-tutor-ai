@@ -30,6 +30,7 @@ frontend/public/audio/, whose files are served to devices exactly as they are.
   frontend/public/audio/   read-aloud recordings and their manifest
   backend/eval/cases.yaml  the AI evaluation set
   docs/                    the documentation, including the manuals
+  specs/                   the specifications and their JSON Schemas
   docs/assets/             the ARCx logos and icons (also packaging/icons/,
                            frontend/public/*.png, frontend/src/assets/)
 

@@ -70,5 +70,12 @@ nav:
   - About:
       - Privacy and data protection: PRIVACY.md
       - Dependencies and licences: DEPENDENCIES.md
+  - Specifications:
+      - Overview and versions: specs/README.md
+      - Class summary export: specs/class-summary/v1.md
+      - Skill map and CASE: specs/skill-map/v1.md
+      - Content pack: specs/content-pack/v1.md
+      - Misconception catalogue: specs/misconceptions/v1.md
+      - xAPI profile: specs/xapi/v1.md
   - Roadmap: ROADMAP.md
   - Build plan: BUILD_PLAN.md

@@ -65,6 +65,13 @@ ARC<sub>x</sub> collects no names, birth dates, photos, voices, locations, phone
 
 **Data breaches (section 43).** If a device holding learner data is lost or stolen, the data controller must notify the ODPC within 72 hours of becoming aware of it, where the Act requires. The encrypted Pi hub image, the PINs, nicknames and end-of-year deletion all reduce the harm such a loss can do.
 
+## Files a hub's runner can make
+
+- **Open data** (**School usage → Download open data**): class totals only, under the same rules as the county export below. Made to be published.
+- **Answers as xAPI statements** (`python -m tools.xapi`, run on the hub, [spec](specs/xapi/v1.md)): one statement per answer, for a learning record store or research. Learners appear only as a code made for that export, which can't be linked to them or to another export, but it is still **data about individual children**. Share it only for research, after a DPIA and under a data agreement.
+
+The app never sends either file anywhere.
+
 ## The county export
 
 The only feature that sends data off a hub sends weekly class totals to a county server: no names, nicknames or learner ids, and nothing that counts fewer than 5 learners. It is encrypted to the county's key and signed by the hub.

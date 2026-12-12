@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcx.readthedocs.io/en/stable/specs/class-summary/v1.schema.json",
+  "title": "ARCx class summary, version 1",
+  "description": "One class's totals for one week. Nothing in it names or identifies a learner, and no number counts fewer than 5 learners. $defs: file (the export file), body (the file's decrypted data), open_data (the open data download).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["class_id", "grade", "week", "learners", "active_learners", "minutes", "sessions", "mastered", "top_mistakes", "pre_average", "post_average"],
+  "properties": {
+    "class_id": { "type": "integer", "minimum": 1, "description": "The hub's own number for the class; not its name" },
+    "grade": { "type": ["integer", "null"], "minimum": 1, "maximum": 3, "description": "null for a class of mixed grades" },
+    "week": { "$ref": "#/$defs/date", "description": "The Monday the week starts, in the hub's time zone" },
+    "learners": { "type": "integer", "minimum": 5, "description": "Learners in the class" },
+    "active_learners": { "$ref": "#/$defs/count", "description": "Learners who practised that week; null if fewer than 5" },
+    "minutes": { "type": ["integer", "null"], "minimum": 0, "description": "Minutes of practice, all learners together; null if fewer than 5 practised" },
+    "sessions": { "type": ["integer", "null"], "minimum": 0, "description": "Practice sessions; null if fewer than 5 practised" },
+    "mastered": {
+      "type": "object",
+      "description": "Skill id -> learners who had mastered it by the end of the week; skills with fewer than 5 are left out",
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "type": "integer", "minimum": 5 }
+    },
+    "top_mistakes": {
+      "type": "array",
+      "description": "Up to 3 misconception ids that 5 or more learners made that week, most common first",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "pre_average": { "$ref": "#/$defs/percent", "description": "Average start-of-term assessment score, percent; null if fewer than 5 took it that week" },
+    "post_average": { "$ref": "#/$defs/percent", "description": "Average end-of-term assessment score, percent; null if fewer than 5 took it that week" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "count": { "type": ["integer", "null"], "minimum": 5 },
+    "percent": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "base64": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$" },
+    "file": {
+      "title": "Export file (.arcxexport)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "hub", "signature", "data"],
+      "properties": {
+        "format": { "const": 1 },
+        "hub": { "$ref": "#/$defs/base64", "description": "The hub's Ed25519 public key" },
+        "signature": { "$ref": "#/$defs/base64", "description": "The hub's Ed25519 signature of the bytes in data, before base64" },
+        "data": { "$ref": "#/$defs/base64", "description": "The body, as JSON, sealed (libsodium sealed box) to the county's X25519 public key" }
+      }
+    },
+    "body": {
+      "title": "Export body (the file's data, opened)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hub", "created_at", "items"],
+      "properties": {
+        "hub": { "$ref": "#/$defs/base64", "description": "The same key as the file's hub" },
+        "created_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "ref", "payload"],
+            "properties": {
+              "kind": { "const": "class-week" },
+              "ref": { "type": "string", "pattern": "^\\d+/\\d{4}-\\d{2}-\\d{2}$", "description": "class_id/week: the same ref again replaces the earlier summary" },
+              "payload": { "$ref": "#" }
+            }
+          }
+        }
+      }
+    },
+    "open_data": {
+      "title": "Open data download",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "about", "app_version", "made_on", "timezone", "min_learners", "skills", "weeks"],
+      "properties": {
+        "format": { "const": "arcx-open-data-1" },
+        "about": { "type": "string" },
+        "app_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "made_on": { "$ref": "#/$defs/date" },
+        "timezone": { "type": "string" },
+        "min_learners": { "const": 5 },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "grade"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "name": { "type": "string" },
+              "grade": { "type": "integer", "minimum": 1, "maximum": 3 }
+            }
+          }
+        },
+        "weeks": { "type": "array", "items": { "$ref": "#" } }
+      }
+    }
+  }
+}

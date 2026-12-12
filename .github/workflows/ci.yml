@@ -20,6 +20,8 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      # Every shipped file with a spec, and every spec example, matches its schema (specs/).
+      - run: uv run python -m tools.specs check
       # Every skill must recognise at least 3 mistakes (PR-13).
       - run: uv run python -m services.misconceptions
       # Kill the tutor mid-answer 20 times; no acknowledged answer may be lost.

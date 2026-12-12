@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcx.readthedocs.io/en/stable/specs/misconceptions/v1.schema.json",
+  "title": "ARCx misconception catalogue file, version 1",
+  "description": "One YAML file of the catalogue: misconception id -> what the app says about that mistake.",
+  "type": "object",
+  "propertyNames": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["feedback", "teacher_note", "class_activity"],
+    "properties": {
+      "feedback": { "$ref": "#/$defs/text", "description": "Said to the child: short and kind, never shaming" },
+      "teacher_note": { "$ref": "#/$defs/text", "description": "What the mistake means and what helps, for the class view" },
+      "class_activity": { "$ref": "#/$defs/text", "description": "Something to do with the whole class" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" }
+  }
+}
